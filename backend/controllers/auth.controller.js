@@ -1,4 +1,3 @@
-const sequelize = require("../config/database");
 const User = require("../models/user.model");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
@@ -9,20 +8,13 @@ const endpoints = {};
 endpoints.register = async (req, res) => {
   const { email, password } = req.body;
 
-  try {
-    const dados = await User.create({ email, password });
+  const dados = await User.create({ email, password });
 
-    res.status(200).json({
-      success: true,
-      message: "Utilizador criado com sucesso.",
-      data: dados,
-    });
-  } catch (error) {
-    res.status(500).json({
-      status: "error",
-      message: "Ocorreu um erro durante o processo de autenticação.",
-    });
-  }
+  res.status(200).json({
+    success: true,
+    message: "Utilizador criado com sucesso.",
+    data: dados,
+  });
 };
 
 endpoints.login = async (req, res) => {
