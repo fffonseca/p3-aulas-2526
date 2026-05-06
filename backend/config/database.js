@@ -1,6 +1,6 @@
 const sequelize = require('sequelize');
 
-const conexao = new sequelize("projeto_aulas", "root", "123", {
+const conexao = new sequelize("exemplo_aula", "postgres", "123", {
   host: process.env.DB_HOST || "localhost",
   dialect: "postgres",
   port: 5433,
